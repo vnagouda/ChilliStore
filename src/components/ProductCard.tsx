@@ -9,7 +9,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { Check, Flame, ShoppingCart } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Product, ProductVariant } from "@/types/commerce";
 import { RollingPrice } from "@/components/RollingPrice";
 import { useCart } from "@/context/CartContext";
@@ -27,18 +27,18 @@ export function ProductCard({ product }: ProductCardProps) {
   const [justAdded, setJustAdded] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
 
-  // Magnetic 3D tilt + spotlight motion values
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
+  // Subtle magnetic tilt + directional key-light sheen
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(50);
   const rotateXRaw = useMotionValue(0);
   const rotateYRaw = useMotionValue(0);
 
-  const rotateX = useSpring(rotateXRaw, { stiffness: 260, damping: 24 });
-  const rotateY = useSpring(rotateYRaw, { stiffness: 260, damping: 24 });
-  const spotX = useSpring(mouseX, { stiffness: 300, damping: 30 });
-  const spotY = useSpring(mouseY, { stiffness: 300, damping: 30 });
+  const rotateX = useSpring(rotateXRaw, { stiffness: 240, damping: 26 });
+  const rotateY = useSpring(rotateYRaw, { stiffness: 240, damping: 26 });
+  const spotX = useSpring(mouseX, { stiffness: 280, damping: 30 });
+  const spotY = useSpring(mouseY, { stiffness: 280, damping: 30 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${spotX}% ${spotY}%, rgba(200, 30, 30, 0.14), transparent 70%)`;
+  const sheenBg = useMotionTemplate`radial-gradient(320px circle at ${spotX}% ${spotY}%, rgba(212, 163, 115, 0.08), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion || !cardRef.current) return;
@@ -48,8 +48,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
     mouseX.set(xPct * 100);
     mouseY.set(yPct * 100);
-    rotateYRaw.set((xPct - 0.5) * 9);
-    rotateXRaw.set((0.5 - yPct) * 9);
+    rotateYRaw.set((xPct - 0.5) * 7);
+    rotateXRaw.set((0.5 - yPct) * 7);
   };
 
   const handleMouseLeave = () => {
@@ -70,9 +70,9 @@ export function ProductCard({ product }: ProductCardProps) {
     <motion.article
       ref={cardRef}
       layout
-      initial={{ opacity: 0, y: 20, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 12, scale: 0.96 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -82,82 +82,61 @@ export function ProductCard({ product }: ProductCardProps) {
           : {
               rotateX,
               rotateY,
-              transformPerspective: 1000,
+              transformPerspective: 1100,
               transformStyle: "preserve-3d",
             }
       }
-      className="group relative bg-surface-container border border-outline-variant hover:border-secondary/80 rounded-xl overflow-hidden flex flex-col justify-between transition-colors duration-200 will-change-transform shadow-lg shadow-black/40"
+      className="group relative bg-surface-container/60 border border-outline-variant/70 hover:border-secondary/60 rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-300 will-change-transform"
     >
-      {/* Cursor-linked subtle crimson ambient spotlight */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
-          style={{ background: spotlightBg }}
+          style={{ background: sheenBg }}
           className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         />
       )}
 
-      {/* Product Studio Image */}
-      <div className="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+      {/* Studio Photography */}
+      <div className="relative aspect-[4/3] bg-[#080707] overflow-hidden">
         <Image
           src={product.imageUrl}
           alt={product.imageAlt}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent opacity-70"
+          className="absolute inset-0 bg-gradient-to-t from-surface-container/80 via-transparent to-transparent"
         />
-        <span className="absolute top-3 left-3 z-10 inline-flex items-center px-2.5 py-1 rounded-full bg-surface/80 backdrop-blur-sm border border-outline-variant font-mono text-[11px] text-secondary">
-          {product.originRegion}
-        </span>
+        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em]">
+          <span className="text-warm-ivory/80">{product.originRegion}</span>
+          <span className="text-secondary tabular-nums">
+            {product.scovilleDisplay}
+          </span>
+        </div>
       </div>
 
-      {/* Card Body */}
-      <div className="relative z-10 p-5 sm:p-6 flex flex-col gap-5 flex-1 justify-between">
-        <header className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-label text-label-sm uppercase tracking-[0.12em] text-secondary">
-              {product.category}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container/90 text-on-primary-container border border-primary/40">
-              <Flame
-                className="w-3.5 h-3.5 text-tertiary"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-mono-sm tabular-nums">
-                {product.scovilleDisplay}
-              </span>
-            </span>
+      {/* Product Specification & Controls */}
+      <div className="relative z-10 p-6 flex flex-col gap-6 flex-1 justify-between">
+        <header className="flex flex-col gap-2">
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="font-display text-2xl sm:text-[26px] font-semibold text-warm-ivory leading-tight">
+              {product.name}
+            </h3>
           </div>
-
-          <h3 className="font-headline text-headline-sm text-on-surface">
-            {product.name}
-          </h3>
-
-          <p className="font-body text-body-sm text-on-surface-variant leading-relaxed">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary/90">
+            {product.category}
+          </p>
+          <p className="font-body text-body-sm text-on-surface-variant leading-relaxed pt-1">
             {product.description}
           </p>
-
-          {/* Tasting Notes */}
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {product.tastingNotes.map((note) => (
-              <span
-                key={note}
-                className="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-[11px] text-on-surface-variant"
-              >
-                {note}
-              </span>
-            ))}
-          </div>
         </header>
 
-        {/* Weight Selector + Price + Add to Cart */}
-        <footer className="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+        <footer className="flex flex-col gap-5 pt-5 border-t border-outline-variant/60">
+          {/* Weight Selector Pills */}
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="grid grid-cols-4 gap-1.5"
             role="group"
             aria-label={`Select weight for ${product.name}`}
           >
@@ -169,17 +148,17 @@ export function ProductCard({ product }: ProductCardProps) {
                   type="button"
                   onClick={() => setSelectedVariant(variant)}
                   aria-pressed={active}
-                  className={`relative px-3 py-1.5 rounded-full font-label text-label-md transition-colors duration-200 ${
+                  className={`relative py-1.5 rounded-md font-mono text-[12px] transition-colors duration-200 ${
                     active
-                      ? "text-secondary"
-                      : "text-on-surface-variant hover:text-on-surface bg-surface-container-low border border-outline-variant hover:border-secondary/60"
+                      ? "text-warm-ivory"
+                      : "text-on-surface-variant hover:text-warm-ivory border border-outline-variant/60"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId={`weight-pill-${product.id}`}
-                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-surface-container-high border border-secondary shadow-gold-glow"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-md bg-surface-container-high border border-secondary"
                     />
                   )}
                   <span className="relative z-10">{variant.weightLabel}</span>
@@ -188,33 +167,37 @@ export function ProductCard({ product }: ProductCardProps) {
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-col">
+          <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-0.5">
               <RollingPrice
                 value={selectedVariant.priceInr}
-                className="font-title text-title-lg text-on-surface"
+                className="font-title text-2xl font-semibold text-warm-ivory"
               />
-              <span className="font-mono text-[11px] text-on-surface-variant">
-                Incl. {product.gstRatePercent}% GST • {selectedVariant.sku}
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">
+                Incl. {product.gstRatePercent}% GST / {selectedVariant.sku}
               </span>
             </div>
 
             <motion.button
               type="button"
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.97 }}
               onClick={handleAddToCart}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tertiary shadow-crimson-glow"
+              className="group/btn relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md bg-primary text-warm-ivory hover:bg-[#A61717] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
             >
+              {/* Subtle metallic sweep on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+              />
               {justAdded ? (
                 <>
                   <Check className="w-4 h-4" aria-hidden="true" />
-                  <span className="font-label text-label-lg">Added</span>
+                  <span className="font-label text-label-md">Added</span>
                 </>
               ) : (
-                <>
-                  <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-                  <span className="font-label text-label-lg">Add</span>
-                </>
+                <span className="font-label text-label-md tracking-wide">
+                  Add to Bag
+                </span>
               )}
             </motion.button>
           </div>

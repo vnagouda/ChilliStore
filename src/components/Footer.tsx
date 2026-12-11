@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Banknote, QrCode, Truck } from "lucide-react";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -46,102 +45,79 @@ export function Footer() {
   return (
     <footer
       id="trust-footer"
-      className="w-full bg-surface-container border-t border-outline-variant pt-16 pb-12"
+      className="w-full bg-surface border-t border-outline-variant/60 pt-20 pb-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col gap-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          {/* Brand & Shipping Badge */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-10 flex flex-col gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+          {/* Brand */}
           <div className="md:col-span-4 flex flex-col gap-4">
-            <span className="font-headline text-headline-sm tracking-[0.2em] uppercase text-on-surface">
+            <span className="font-display text-2xl tracking-[0.26em] uppercase text-warm-ivory">
               Y V R CHILLI
             </span>
             <p className="font-body text-body-sm text-on-surface-variant max-w-xs leading-relaxed">
-              Artisanal single-origin Andhra Pradesh chilies, sun-cured and
-              sub-38°C cold-ground for modern Indian kitchens.
+              Single-origin Andhra Pradesh chilies, sun-cured and sub-38°C
+              cold-ground for modern Indian kitchens.
             </p>
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
-              <Truck className="w-4 h-4 text-secondary" aria-hidden="true" />
-              <span className="font-label text-label-md text-secondary">
-                Pan-India Express Delivery
-              </span>
-            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary pt-1">
+              Pan-India Express Dispatch
+            </span>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div className="md:col-span-2 flex flex-col gap-3">
-            <h3 className="font-label text-label-sm uppercase tracking-[0.14em] text-secondary">
-              Collection
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
+              Index
             </h3>
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
                   href="#collection"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                  className="font-body text-body-sm text-on-surface-variant hover:text-warm-ivory transition-colors"
                 >
-                  Whole Dried Chilies
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#collection"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                >
-                  Cold-Ground Powders
+                  2026 Harvest
                 </a>
               </li>
               <li>
                 <a
                   href="#scoville-guide"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                  className="font-body text-body-sm text-on-surface-variant hover:text-warm-ivory transition-colors"
                 >
-                  Scoville Heat Meter
+                  Scoville Index
                 </a>
               </li>
               <li>
                 <a
                   href="#provenance"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                  className="font-body text-body-sm text-on-surface-variant hover:text-warm-ivory transition-colors"
                 >
-                  Andhra Farms
+                  Andhra Provenance
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Payments & Indian Compliance */}
+          {/* Compliance */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-label text-label-sm uppercase tracking-[0.14em] text-secondary">
-              Trust &amp; Payments
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
+              Compliance
             </h3>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface">
-                <QrCode className="w-4 h-4 text-secondary" aria-hidden="true" />
-                <span className="font-label text-label-md">UPI / Razorpay</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface">
-                <Banknote className="w-4 h-4 text-secondary" aria-hidden="true" />
-                <span className="font-label text-label-md">COD Available</span>
-              </span>
-            </div>
-            <div className="flex flex-col gap-1 pt-2">
-              <span className="font-mono text-mono-sm text-on-surface-variant">
-                GSTIN: 37AABCU9603R1ZM
-              </span>
-              <span className="font-mono text-mono-sm text-on-surface-variant">
-                FSSAI Lic: 10124001000482
-              </span>
+            <div className="flex flex-col gap-1.5 font-mono text-[12px] text-on-surface-variant">
+              <span>UPI / Cards / COD Ready</span>
+              <span>GSTIN 37AABCU9603R1ZM</span>
+              <span>FSSAI 10124001000482</span>
+              <span>HSN 09042110 / 09042211</span>
             </div>
           </div>
 
-          {/* Harvest Dispatch Newsletter */}
+          {/* Harvest Dispatch */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h3 className="font-label text-label-sm uppercase tracking-[0.14em] text-secondary">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-secondary">
               Harvest Dispatch
             </h3>
             <p className="font-body text-body-sm text-on-surface-variant">
-              Receive early access to seasonal Guntur &amp; Prakasam micro-lots.
+              Early access to seasonal Guntur and Prakasam micro-lots.
             </p>
-            <form onSubmit={handleNewsletter} className="flex flex-col gap-2">
+            <form onSubmit={handleNewsletter} className="flex flex-col gap-2.5">
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -152,7 +128,7 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.in"
-                className="w-full rounded-lg bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant/70 px-3.5 py-2.5 font-body text-body-sm focus:border-secondary focus:outline-none transition-colors"
+                className="w-full rounded-md bg-surface-container border border-outline text-warm-ivory placeholder:text-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-sm focus:border-secondary focus:outline-none transition-colors"
               />
               <label className="flex items-start gap-2 cursor-pointer text-[12px] text-on-surface-variant leading-snug">
                 <input
@@ -160,7 +136,7 @@ export function Footer() {
                   required
                   checked={consentGiven}
                   onChange={(e) => setConsentGiven(e.target.checked)}
-                  className="mt-0.5 rounded border-outline bg-surface-container-low text-primary focus:ring-secondary"
+                  className="mt-0.5 rounded border-outline bg-surface-container text-primary focus:ring-secondary"
                 />
                 <span>
                   I consent to receive harvest release emails from Y V R Chilli.
@@ -169,7 +145,7 @@ export function Footer() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container disabled:opacity-60 font-label text-label-lg transition-colors"
+                className="w-full px-4 py-2.5 rounded-md bg-primary text-warm-ivory hover:bg-[#A61717] disabled:opacity-60 font-label text-label-md transition-colors"
               >
                 {submitting ? "Joining..." : "Join Harvest List"}
               </button>
@@ -186,13 +162,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-body text-body-sm text-on-surface-variant">
-            © 2026 Y V R Chilli Estates Pvt. Ltd. All rights reserved.
-          </p>
-          <p className="font-body text-body-sm text-on-surface-variant">
-            Guntur, Andhra Pradesh • India
-          </p>
+        <div className="pt-8 border-t border-outline-variant/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">
+          <p>© 2026 Y V R Chilli Estates Pvt. Ltd.</p>
+          <p>Guntur, Andhra Pradesh, India</p>
         </div>
       </div>
     </footer>

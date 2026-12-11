@@ -4,13 +4,13 @@
 
 @layer base {
   html {
-    background-color: #0B0909;
+    background-color: #070606;
     color: #F7F3EB;
     color-scheme: dark;
   }
 
   body {
-    background-color: #0B0909;
+    background-color: #070606;
     color: #F7F3EB;
     overflow-x: hidden;
   }
@@ -21,13 +21,28 @@
   }
 }
 
+/* Slow metallic light sweep for the frosted glass dock CTA */
+@keyframes metallic-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-metallic-sweep {
+  animation: metallic-sweep 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0909;
+  background: #070606;
 }
 
 ::-webkit-scrollbar-thumb {
