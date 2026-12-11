@@ -7,14 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "admin:hash": "node scripts/hash-admin-password.mjs"
   },
   "dependencies": {
+    "@types/pg": "^8.23.1",
     "framer-motion": "^12.4.7",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "lucide-react": "^0.475.0",
     "next": "^15.2.4",
+    "pg": "^8.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

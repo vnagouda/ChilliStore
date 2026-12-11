@@ -5,13 +5,42 @@ import { Banknote, QrCode, Truck } from "lucide-react";
 
 export function Footer() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
-    setEmail("");
+    if (!email.trim() || submitting) return;
+
+    setSubmitting(true);
+    setStatusMessage(null);
+    setIsError(false);
+
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, consentGiven }),
+      });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        setIsError(true);
+        setStatusMessage(data.message ?? "Could not join the list right now.");
+      } else {
+        setStatusMessage(
+          data.message ?? "Thank you. You are on the 2026 Harvest Dispatch list."
+        );
+        setEmail("");
+        setConsentGiven(false);
+      }
+    } catch {
+      setIsError(true);
+      setStatusMessage("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -125,15 +154,32 @@ export function Footer() {
                 placeholder="you@domain.in"
                 className="w-full rounded-lg bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant/70 px-3.5 py-2.5 font-body text-body-sm focus:border-secondary focus:outline-none transition-colors"
               />
+              <label className="flex items-start gap-2 cursor-pointer text-[12px] text-on-surface-variant leading-snug">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consentGiven}
+                  onChange={(e) => setConsentGiven(e.target.checked)}
+                  className="mt-0.5 rounded border-outline bg-surface-container-low text-primary focus:ring-secondary"
+                />
+                <span>
+                  I consent to receive harvest release emails from Y V R Chilli.
+                </span>
+              </label>
               <button
                 type="submit"
-                className="w-full px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors"
+                disabled={submitting}
+                className="w-full px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container disabled:opacity-60 font-label text-label-lg transition-colors"
               >
-                Join Harvest List
+                {submitting ? "Joining..." : "Join Harvest List"}
               </button>
-              {submitted && (
-                <p className="font-body text-body-sm text-secondary pt-1">
-                  Thank you. You are on the 2026 Harvest Dispatch list.
+              {statusMessage && (
+                <p
+                  className={`font-body text-body-sm pt-1 ${
+                    isError ? "text-error" : "text-secondary"
+                  }`}
+                >
+                  {statusMessage}
                 </p>
               )}
             </form>

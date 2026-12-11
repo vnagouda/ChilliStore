@@ -2,28 +2,31 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { PRODUCTS } from "@/data/products";
-import type { HeatFilter } from "@/types/commerce";
+import type { HeatFilter, Product } from "@/types/commerce";
 import { ScovilleHeatMeter } from "@/components/ScovilleHeatMeter";
 import { ProductCard } from "@/components/ProductCard";
 
-export function ProductShowcase() {
+interface ProductShowcaseProps {
+  products: Product[];
+}
+
+export function ProductShowcase({ products }: ProductShowcaseProps) {
   const [activeFilter, setActiveFilter] = useState<HeatFilter>("all");
 
   const counts = useMemo(
     () => ({
-      all: PRODUCTS.length,
-      mild: PRODUCTS.filter((p) => p.heatLevel === "mild").length,
-      medium: PRODUCTS.filter((p) => p.heatLevel === "medium").length,
-      volcanic: PRODUCTS.filter((p) => p.heatLevel === "volcanic").length,
+      all: products.length,
+      mild: products.filter((p) => p.heatLevel === "mild").length,
+      medium: products.filter((p) => p.heatLevel === "medium").length,
+      volcanic: products.filter((p) => p.heatLevel === "volcanic").length,
     }),
-    []
+    [products]
   );
 
   const filteredProducts = useMemo(() => {
-    if (activeFilter === "all") return PRODUCTS;
-    return PRODUCTS.filter((product) => product.heatLevel === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === "all") return products;
+    return products.filter((product) => product.heatLevel === activeFilter);
+  }, [activeFilter, products]);
 
   return (
     <>

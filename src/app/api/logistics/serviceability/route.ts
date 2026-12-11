@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ServiceabilityResponse } from "@/types/commerce";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 const PIN_PREFIX_ZONES: Record<
   string,
@@ -20,6 +21,24 @@ const PIN_PREFIX_ZONES: Record<
  * Structured for drop-in Shiprocket Courier Serviceability API integration.
  */
 export async function GET(request: NextRequest) {
+  const rate = checkRateLimit(request, "serviceability", 30, 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        serviceable: false,
+        pincode: "",
+        codAvailable: false,
+        upiEligible: false,
+        freeShippingEligible: false,
+        message: "Too many PIN checks. Please wait a moment.",
+      } satisfies ServiceabilityResponse,
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
   const pincode = request.nextUrl.searchParams.get("pincode")?.trim() ?? "";
 
   if (!/^[1-9][0-9]{5}$/.test(pincode)) {
